@@ -98,7 +98,6 @@ License-server information and credentials are intentionally excluded.
 Proprietary technology libraries and PDK files are not included.
 Generated reports, tool databases, and implementation outputs are excluded from version control.
 Users must have authorized access to the required EDA tools and technology libraries.
-
 Author
 
 VLSI Physical Design Project
