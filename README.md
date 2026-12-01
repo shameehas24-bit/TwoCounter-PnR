@@ -1,36 +1,51 @@
 TwoCounter-PnR
-RTL-to-GDSII Implementation Using Synopsys ICC2 | SAED32nm
 
-A complete digital VLSI physical design project demonstrating the RTL-to-GDSII implementation flow of a two-counter design using Synopsys EDA tools and the SAED32nm technology library.
+RTL-to-GDSII Physical Design Implementation | Synopsys ICC2 | SAED32nm
 
-Project Overview
+A digital VLSI physical design project demonstrating the implementation of a two-counter design using Verilog HDL and Synopsys EDA tools.
 
-This project implements and verifies a two-counter digital design, followed by logic synthesis and physical design implementation.
+Overview
 
-The project demonstrates key stages of the VLSI design flow, including:
+This repository contains the RTL design, functional testbench, timing constraints, and automation scripts for the synthesis and physical design implementation of a two-counter circuit.
 
-RTL Design using Verilog HDL
-Functional Verification using a Verilog Testbench
-Timing Constraint Definition using SDC
-Logic Synthesis using Synopsys Design Compiler
-Floorplanning using Synopsys IC Compiler II (ICC2)
-Standard Cell Placement and Optimization
-Clock Tree Synthesis (CTS)
-Routing and Post-Route Optimization
-Static Timing Analysis (STA)
-Physical Design Verification and Reporting
+The project explores the digital ASIC implementation flow, from RTL design to physical design analysis.
 
-The primary objective is to understand and demonstrate the complete RTL-to-GDSII implementation methodology.
+Design Flow
+text
+RTL Design (Verilog)
+        |
+        v
+Functional Verification
+        |
+        v
+Logic Synthesis
+        |
+        v
+Floorplanning
+        |
+        v
+Placement Optimization
+        |
+        v
+Clock Tree Synthesis
+        |
+        v
+Routing
+        |
+        v
+Post-Route Optimization
+        |
+        v
+Static Timing Analysis
 
-Tools & Technologies
-Tool / Technology	Application
-Verilog HDL	RTL Design
-Synopsys VCS	Functional Simulation
-Synopsys Design Compiler	Logic Synthesis
-Synopsys IC Compiler II	Physical Design
-SAED32nm EDK	Standard Cell Technology Library
-Tcl	EDA Flow Automation
-SDC	Timing Constraints
+Tools and Technologies
+Verilog HDL
+Synopsys VCS
+Synopsys Design Compiler
+Synopsys IC Compiler II (ICC2)
+SAED32nm Technology Library
+Tcl Scripting
+Synopsys Design Constraints (SDC)
 Repository Structure
 text
 TwoCounter-PnR/
@@ -51,150 +66,79 @@ TwoCounter-PnR/
 ├── .gitignore
 └── README.md
 
-Design Specifications
+Design Constraints
+Parameter	Specification
+Design	Two Counter
+Clock	clk
+Clock Period	10 ns
+Clock Frequency	100 MHz
+Clock Uncertainty	0.1 ns
+Technology	SAED32nm
+Cell Library	RVT
+Implementation Scripts
 
-The project uses a two-counter RTL design implemented in Verilog.
+Synthesis
+
+The Design Compiler script is located at:
+
+scripts/synth.tcl
+
+Physical Design
+
+The ICC2 implementation script is located at:
+
+scripts/icc2_pnr.tcl
 
 Timing Constraints
 
-The design is constrained using the Synopsys Design Constraints (SDC) format.
-
-Parameter	Value
-Clock Name	clk
-Clock Period	10 ns
-Clock Frequency	100 MHz
-Clock Duty Cycle	50%
-Clock Uncertainty	0.1 ns
-
-Constraint file:
+The SDC file is located at:
 
 constraints/two_counter.sdc
 
-Implementation Flow
+Running the Flow
 
-The project follows a conventional digital VLSI implementation flow.
+Configure the Synopsys EDA environment and SAED32nm technology library paths before execution.
 
-text
-       RTL Design
-           │
-           ▼
-   Functional Verification
-           │
-           ▼
-     Logic Synthesis
-           │
-           ▼
-       Floorplanning
-           │
-           ▼
-    Placement Optimization
-           │
-           ▼
-  Clock Tree Synthesis (CTS)
-           │
-           ▼
-         Routing
-           │
-           ▼
-   Post-Route Optimization
-           │
-           ▼
-    Static Timing Analysis
-           │
-           ▼
-   Physical Design Reports
-           │
-           ▼
-       GDSII Output
-
-Running the Project
-1. Configure the EDA Environment
-
-Install and configure the required Synopsys tools and SAED32nm technology library.
-
-Set the environment variables according to your local installation:
+Run RTL simulation:
 
 bash
-export SAED32_ROOT="/path/to/SAED32_EDK"
-export ICC2_HOME="/path/to/ICC2"
-
-
-Make sure the required tool licenses and technology libraries are available.
-
-2. RTL Simulation
-
-Run functional simulation using Synopsys VCS.
-
-bash
-vcs -full64 -sverilog \
-    rtl/two_counter.v \
-    testbench/two_counter_tb.v \
-    -o simv
-
+vcs -full64 -sverilog rtl/two_counter.v testbench/two_counter_tb.v -o simv
 ./simv
 
-3. Logic Synthesis
 
-Run Synopsys Design Compiler:
+Run synthesis:
 
 bash
 dc_shell -f scripts/synth.tcl
 
 
-The synthesis flow generates the mapped netlist and synthesis reports.
-
-4. Physical Design Implementation
-
-After successful synthesis and configuration of the required input files, libraries, and constraints, run:
+Run physical design:
 
 bash
 icc2_shell -f scripts/icc2_pnr.tcl
 
 
-The ICC2 script automates the physical design implementation stages.
-
-Expected Outputs
-
-The implementation flow is configured to generate outputs such as:
-
-Synthesized Verilog Netlist
-Synthesis Reports
-Floorplan Data
-Placement Reports
-Clock Tree Synthesis Reports
-Routing Reports
-Post-Route Timing Reports
-Final DEF
-Final SDC
-Final SDF
-GDSII Layout Database
-
-Actual outputs depend on successful execution of the configured EDA flow.
+Note: The scripts require appropriate local configuration, installed Synopsys tools, valid licenses, and authorized access to the technology library.
 
 Technology Library
 
-This project uses the SAED32nm educational technology library.
+The project uses the SAED32nm educational standard-cell library with Regular Threshold Voltage (RVT) cells.
 
-Technology: 32nm
-Cell Type: Standard Cells
-Threshold Voltage: RVT (Regular Vt)
+Technology files and proprietary libraries are not included in this repository.
 
-The proprietary technology files and libraries are not included in this repository.
+Project Scope
+RTL development and functional verification
+Logic synthesis and technology mapping
+Floorplan creation
+Standard-cell placement
+Clock tree synthesis
+Signal routing
+Timing analysis
+Physical design optimization
+Disclaimer
 
-Users must obtain authorized access to the required technology library and EDA tools.
+This repository is intended for educational and learning purposes.
 
-Repository Notes
-EDA installation paths are configured locally.
-License-server details and credentials are intentionally excluded.
-Proprietary technology libraries and PDK files are not included.
-Generated tool databases and temporary files are excluded from version control.
-Users must configure their own EDA environment before running the scripts.
-Author
+Synopsys tools and SAED32nm technology files are subject to their respective licensing agreements. Users must obtain authorized access to these resources independently.
 
-VLSI Physical Design Project
-
-Focus Areas:
-
-RTL Design | Logic Synthesis | Static Timing Analysis | Floorplanning | Placement | CTS | Routing | RTL-to-GDSII
-
-This project is intended for educational purposes and practical exploration of digital VLSI physical design methodologies.
+Focus Areas: RTL Design | Logic Synthesis | Physical Design | Static Timing Analysis | ASIC Implementation
